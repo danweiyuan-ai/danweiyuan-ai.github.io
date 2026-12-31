@@ -94,6 +94,7 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   body::before, body::after { animation: none; }
 }
 
@@ -101,6 +102,15 @@ a { color: var(--lake-600); text-decoration: none; }
 a:hover { color: var(--lake-500); }
 
 .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  main.wrap { animation: page-enter 220ms ease-out; }
+}
+
+@keyframes page-enter {
+  from { opacity: 0.62; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
 
 /* ===== 顶部导航 ===== */
 .site-head {
@@ -115,7 +125,7 @@ a:hover { color: var(--lake-500); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  height: 43px;
 }
 .brand {
   font-weight: 600;
@@ -209,12 +219,15 @@ a:hover { color: var(--lake-500); }
 .section-title .more { margin-left: auto; font-size: 14px; font-weight: 400; }
 
 /* ===== 卡片 ===== */
-.card {
-  background: rgba(255, 255, 255, 0.85);
+.card,
+.learning-detail {
   border: 1px solid rgba(179, 222, 240, 0.5);
   border-radius: 22px;
-  padding: 24px;
   box-shadow: 0 2px 6px rgba(35, 115, 142, 0.05), 0 12px 30px rgba(35, 115, 142, 0.08);
+}
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 24px;
   transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
 .card:hover {
@@ -526,7 +539,7 @@ a:hover { color: var(--lake-500); }
 }
 .pd-note p:last-child { margin-bottom: 0; }
 
-/* ===== 学习日常 · 时间轴手账风 ===== */
+/* ===== 时间轴 ===== */
 .timeline {
   position: relative;
   padding-left: 34px;
@@ -579,54 +592,169 @@ a:hover { color: var(--lake-500); }
 .tl-card .desc { font-size: 14px; color: var(--ink-700); }
 .tl-card .post-tags { margin-top: 10px; }
 
-/* ===== 碎碎念 · 日记风 ===== */
-.diary-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.timeline-hero { padding: 48px 0 32px; }
+.timeline-hero h1 { font-size: 30px; }
+.timeline-section { padding-top: 0; }
+.timeline-year + .timeline-year { margin-top: 36px; }
+.learning-toolbar, .learning-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.learning-toolbar { justify-content: space-between; margin-bottom: 32px; }
+.learning-filter {
+  border: 1px solid var(--lake-200);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--lake-700);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 15px;
 }
-.diary {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(179, 222, 240, 0.5);
-  border-radius: 18px;
-  padding: 22px 24px;
-  box-shadow: 0 2px 6px rgba(35, 115, 142, 0.05), 0 12px 28px rgba(35, 115, 142, 0.09);
-  transition: transform 0.25s, box-shadow 0.25s;
+.learning-filter:hover { background: var(--lake-50); }
+.learning-filter[aria-pressed="true"] {
+  background: var(--lake-700);
+  border-color: var(--lake-700);
+  color: var(--paper);
 }
-.diary:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(35,115,142,0.09), 0 22px 44px rgba(35,115,142,0.15); }
-.diary-head {
+.learning-filter:focus-visible, .learning-summary:focus-visible, .recent-post:focus-visible,
+.post-back:focus-visible, .learning-code pre:focus-visible {
+  outline: 2px solid var(--lake-600);
+  outline-offset: 4px;
+}
+.learning-count, .learning-empty { color: var(--ink-500); font-size: 14px; }
+.learning-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 18px;
 }
-.diary-date {
-  font-size: 13px;
-  font-weight: 500;
+.learning-summary h3 { margin: 7px 0 3px; overflow-wrap: anywhere; }
+.learning-summary .desc { overflow-wrap: anywhere; }
+.post-summary { white-space: pre-line; }
+.learning-chevron {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--lake-600);
+  border-bottom: 2px solid var(--lake-600);
+  transform: rotate(-45deg);
+  margin-right: 3px;
+}
+
+.post-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.post-page {
+  flex: 1 0 auto;
+  width: 100%;
+  padding-top: 44px;
+}
+.post-back {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: var(--lake-700);
+  font-size: 14px;
+  font-weight: 600;
+}
+.learning-detail {
+  --reading-inset: clamp(12px, 3vw, 24px);
+  margin-inline: calc(-1 * var(--reading-inset));
+  padding: clamp(20px, 4vw, 30px) calc(var(--reading-inset) - 1px);
+  background: rgba(255, 255, 255, 0.8);
+}
+.learning-detail-header {
+  margin-bottom: 26px;
+}
+.learning-detail-header::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin-top: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--coral), var(--amber), var(--mint));
+}
+.learning-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 11px;
+}
+.learning-detail-meta time { color: var(--ink-500); font-size: 13px; }
+.learning-detail-header h1 {
+  color: var(--ink-900);
+  font-size: clamp(22px, 3.7vw, 32px);
+  line-height: 1.27;
+  overflow-wrap: anywhere;
+}
+.post-intro {
+  margin-top: 12px;
   color: var(--ink-500);
-  letter-spacing: 0.5px;
+  font-size: 16px;
+  line-height: 1.85;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
-.mood {
+.learning-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  color: var(--ink-700);
+  font-size: 16px;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+.learning-body p { white-space: pre-wrap; }
+.learning-code {
+  border-left: 3px solid var(--lake-300);
+  border-radius: var(--radius-sm);
+  background: var(--lake-100);
+}
+.learning-code figcaption {
+  padding: 8px 16px 0;
+  color: var(--lake-700);
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
+}
+.learning-code pre {
+  overflow-x: auto;
+  padding: 8px 16px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-900);
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.learning-code code { font: inherit; }
+.learning-image img {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+}
+.learning-image figcaption {
+  margin-top: 6px;
+  color: var(--ink-500);
+  font-size: 13px;
+  text-align: center;
+}
+.post-missing { font-size: 22px; }
+.recent-post { display: block; overflow-wrap: anywhere; }
+
+/* ===== 碎碎念 · 日记风 ===== */
+.mood {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  color: #872d49;
+  background: #fff1f5;
+  border: 1px solid #ffd3e3;
   padding: 4px 13px;
   border-radius: 999px;
-}
-.mood-happy { background: linear-gradient(90deg, var(--coral), var(--pink)); }
-.mood-calm  { background: linear-gradient(90deg, var(--lake-500), var(--sky)); }
-.mood-tired { background: linear-gradient(90deg, var(--lilac), var(--lake-400)); }
-.diary-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--ink-900);
-  margin-bottom: 8px;
-}
-.diary-text {
-  font-size: 15px;
-  line-height: 1.9;
-  color: var(--ink-700);
+  overflow-wrap: anywhere;
 }
 
 /* ===== 页脚 ===== */
@@ -654,5 +782,9 @@ a:hover { color: var(--lake-500); }
   .timeline::before { left: 8px; }
   .tl-badge { left: -26px; width: 38px; height: 38px; }
   .tl-badge .d { font-size: 15px; }
+  .learning-toolbar { gap: 8px 16px; }
+  .learning-filter { padding-inline: 12px; }
+  .post-page { padding-top: 26px; }
+  .post-back { margin-bottom: 24px; }
   .paper-list { padding-left: 14px; }
 }

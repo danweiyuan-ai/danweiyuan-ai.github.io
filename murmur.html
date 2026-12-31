@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>圆的碎碎念 · 单位圆的世界</title>
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/posts.js"></script>
+  <script defer src="js/learning.js"></script>
 </head>
 <body>
   <header class="site-head">
@@ -13,29 +15,19 @@
       <nav class="nav-links">
         <a href="index.html">首页</a>
         <a href="daily.html">学习日常</a>
-        <a href="papers.html">论文阅读</a>
-        <a href="murmur.html" class="active">碎碎念</a>
+        <a href="murmur.html" class="active" aria-current="page">碎碎念</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero" style="padding:48px 0 32px;">
-      <h1 style="font-size:30px;">圆的碎碎念<span class="emoji">✨</span></h1>
+    <section class="hero timeline-hero">
+      <h1>圆的碎碎念<span class="emoji">✨</span></h1>
     </section>
 
-    <section class="section" style="padding-top:0;">
-      <div class="diary-list">
-        <article class="diary">
-          <div class="diary-head">
-            <span class="diary-date">2026-10-29</span>
-            <span class="mood mood-happy">开心</span>
-          </div>
-          <h3 class="diary-title">网站正式上线啦</h3>
-          <p class="diary-text">终于搭建了属于自己的网站雏形，之前一直有这个想法都没有行动实践，希望自己能一直记录下去，让这个小小的圆越画越大！upup</p>
-        </article>
-
-      </div>
+    <section class="section timeline-section" aria-label="碎碎念记录">
+      <div id="murmur-posts"></div>
+      <noscript><p class="card">请启用 JavaScript 查看碎碎念。</p></noscript>
     </section>
   </main>
 
