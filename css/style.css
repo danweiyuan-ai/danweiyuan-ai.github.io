@@ -706,6 +706,10 @@ a:hover { color: var(--lake-500); }
   overflow-wrap: anywhere;
 }
 .learning-body p { white-space: pre-wrap; }
+.learning-body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .learning-code {
   border-left: 3px solid var(--lake-300);
   border-radius: var(--radius-sm);

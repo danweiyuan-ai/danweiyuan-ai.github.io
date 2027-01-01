@@ -42,6 +42,30 @@
     if (label) container.append(element("span", isMurmur ? "mood" : "tag", label));
   }
 
+  function renderParagraph(text) {
+    const paragraph = element("p");
+    const links = /(?<![!\\])\[((?:\\[^\r\n]|[^\[\]\\\r\n])+)\]\((?:<([^<>\s]+)>|((?:[^\s()<>]|\([^\s()<>]*\))+))\)/g;
+    let cursor = 0;
+
+    for (const match of text.matchAll(links)) {
+      let address;
+      try {
+        address = new URL(match[2] ?? match[3]);
+      } catch {
+        continue;
+      }
+      if (!["http:", "https:"].includes(address.protocol) || address.username || address.password) continue;
+
+      const label = match[1].replace(/\\([\[\]\\])/g, "$1");
+      const link = element("a", "", label);
+      link.href = address.href;
+      paragraph.append(text.slice(cursor, match.index), link);
+      cursor = match.index + match[0].length;
+    }
+    paragraph.append(text.slice(cursor));
+    return paragraph;
+  }
+
   function renderBody(body) {
     const content = element("div", "learning-body");
     for (const block of parseBody(body)) {
@@ -62,7 +86,7 @@
         figure.append(image);
         content.append(figure);
       } else {
-        content.append(element("p", "", block.text));
+        content.append(renderParagraph(block.text));
       }
     }
     return content;
