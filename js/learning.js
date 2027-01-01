@@ -18,7 +18,7 @@
   function parseBody(body) {
     const text = body.replace(/\r\n?/g, "\n");
     const blocks = [];
-    const richBlocks = /^```(?<language>[^\n]*)\n(?<code>[\s\S]*?)^[ \t]*```[ \t]*$|^!\[(?<caption>[^\]\n]*)\]\((?<image>images\/posts\/[\w.-]+\.(?:png|jpe?g|gif|webp|avif))\)[ \t]*$/gim;
+    const richBlocks = /^```(?<language>[^\n]*)\n(?<code>[\s\S]*?)^[ \t]*```[ \t]*$|^!\[(?<alt>[^\]\n]*)\]\((?<image>images\/posts\/[\w.-]+\.(?:png|jpe?g|gif|webp|avif))\)[ \t]*$/gim;
     let cursor = 0;
 
     function addProse(segment) {
@@ -57,10 +57,9 @@
       } else if (block.image) {
         const figure = element("figure", "learning-image");
         const image = element("img");
-        image.alt = block.caption;
+        image.alt = block.alt;
         image.src = block.image;
         figure.append(image);
-        if (block.caption) figure.append(element("figcaption", "", block.caption));
         content.append(figure);
       } else {
         content.append(element("p", "", block.text));

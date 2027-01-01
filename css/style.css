@@ -730,15 +730,9 @@ a:hover { color: var(--lake-500); }
 .learning-image img {
   display: block;
   max-width: 100%;
-  max-height: 70vh;
+  height: auto;
   margin: 0 auto;
   border-radius: var(--radius-sm);
-}
-.learning-image figcaption {
-  margin-top: 6px;
-  color: var(--ink-500);
-  font-size: 13px;
-  text-align: center;
 }
 .post-missing { font-size: 22px; }
 .recent-post { display: block; overflow-wrap: anywhere; }
