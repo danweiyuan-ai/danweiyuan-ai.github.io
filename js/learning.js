@@ -198,8 +198,17 @@
     appendLabel(meta, post);
     meta.append(date);
     header.append(meta, element("h1", "", post.title), element("p", "post-intro", post.summary));
-    article.append(header, renderBody(post.body));
+    const body = renderBody(post.body);
+    article.append(header, body);
     container.append(article);
+    if (body.querySelector(".learning-image")) {
+      const initialPixelRatio = window.devicePixelRatio || 1;
+      window.addEventListener("resize", () => {
+        // Keep the image limit from shrinking in CSS pixels as the browser zooms in.
+        const zoom = (window.devicePixelRatio || 1) / initialPixelRatio;
+        body.style.setProperty("--post-image-zoom", String(zoom));
+      });
+    }
   }
 
   const recent = document.getElementById("recent-posts");

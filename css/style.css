@@ -731,6 +731,7 @@ a:hover { color: var(--lake-500); }
   display: block;
   max-width: 100%;
   height: auto;
+  max-height: calc(70vh * var(--post-image-zoom, 1));
   margin: 0 auto;
   border-radius: var(--radius-sm);
 }
