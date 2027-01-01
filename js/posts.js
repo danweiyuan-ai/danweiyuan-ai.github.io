@@ -9,18 +9,6 @@ window.sitePosts = [
         "mood":  "开心"
     },
     {
-        "id":  "paper-method",
-        "section":  "learning",
-        "type":  "论文阅读",
-        "date":  "2026-10-26",
-        "title":  "经典方法论文：核心算法解读",
-        "summary":  "用一篇经典论文理解算法思路与实验设计。",
-        "body":  "精读一篇经典方法论文，重点理解其核心思想、算法流程与实验设计。",
-        "tags":  [
-                     "方法"
-                 ]
-    },
-    {
         "id":  "paper-experiment",
         "section":  "learning",
         "type":  "论文阅读",
