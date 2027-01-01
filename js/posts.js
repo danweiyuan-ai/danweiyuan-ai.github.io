@@ -9,19 +9,6 @@ window.sitePosts = [
         "mood":  "开心"
     },
     {
-        "id":  "study-site",
-        "section":  "learning",
-        "type":  "技术学习",
-        "date":  "2026-10-29",
-        "title":  "搭建个人学习记录网站",
-        "summary":  "用 GitHub Pages 搭建个人学习站，记录日常学习和论文阅读。",
-        "body":  "用 GitHub Pages 搭建自己的学习记录站，把日常学习和论文阅读沉淀下来，养成记录的习惯。",
-        "tags":  [
-                     "工具",
-                     "效率"
-                 ]
-    },
-    {
         "id":  "paper-survey",
         "section":  "learning",
         "type":  "论文阅读",
