@@ -70,14 +70,18 @@
   }
 
   function renderRecent(container) {
-    for (const [index, post] of learningPosts.slice(0, 3).entries()) {
+    if (!posts.length) {
+      container.append(element("p", "card learning-empty", "还没有帖子。"));
+      return;
+    }
+    for (const [index, post] of posts.slice(0, 3).entries()) {
       const card = element("a", "card recent-post " + accents[index]);
       card.href = postUrl(post.id);
       const meta = element("div", "meta");
       const date = element("time", "date", post.date.slice(5));
       date.dateTime = post.date;
-      appendLabel(meta, post);
-      meta.append(date);
+      const label = post.section === "murmur" ? "碎碎念" : post.type;
+      meta.append(element("span", "tag", label), date);
       card.append(meta, element("h3", "", post.title), element("p", "post-summary", post.summary));
       container.append(card);
     }
