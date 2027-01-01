@@ -9,18 +9,6 @@ window.sitePosts = [
         "mood":  "开心"
     },
     {
-        "id":  "paper-experiment",
-        "section":  "learning",
-        "type":  "论文阅读",
-        "date":  "2025-09-20",
-        "title":  "实验型论文：数据与结论",
-        "summary":  "从实验设计和数据出发，看看论文的结论是否可信。",
-        "body":  "阅读一篇实验型论文，重点分析其实验设计、数据与结论的可信度。",
-        "tags":  [
-                     "实验"
-                 ]
-    },
-    {
         "id":  "grad-school",
         "section":  "learning",
         "type":  "学习记录",
