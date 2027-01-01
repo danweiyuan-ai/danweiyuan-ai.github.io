@@ -9,18 +9,6 @@ window.sitePosts = [
         "mood":  "开心"
     },
     {
-        "id":  "paper-survey",
-        "section":  "learning",
-        "type":  "论文阅读",
-        "date":  "2026-10-28",
-        "title":  "领域综述：研究现状与发展脉络",
-        "summary":  "梳理领域的发展历程、核心方法与待解决的问题。",
-        "body":  "一篇综述文章，系统梳理了该领域的发展历程、核心方法与待解决的问题，为后续选题提供方向。",
-        "tags":  [
-                     "综述"
-                 ]
-    },
-    {
         "id":  "weekly-plan",
         "section":  "learning",
         "type":  "学习记录",
