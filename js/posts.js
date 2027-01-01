@@ -9,18 +9,6 @@ window.sitePosts = [
         "mood":  "开心"
     },
     {
-        "id":  "weekly-plan",
-        "section":  "learning",
-        "type":  "学习记录",
-        "date":  "2026-10-27",
-        "title":  "制定本周学习计划",
-        "summary":  "安排本周的课程学习与文献阅读任务。",
-        "body":  "规划本周的课程学习与文献阅读任务，保持规律的学习节奏，避免拖延。",
-        "tags":  [
-                     "计划"
-                 ]
-    },
-    {
         "id":  "paper-method",
         "section":  "learning",
         "type":  "论文阅读",
