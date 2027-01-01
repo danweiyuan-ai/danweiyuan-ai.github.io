@@ -21,18 +21,6 @@ window.sitePosts = [
                  ]
     },
     {
-        "id":  "reading-method",
-        "section":  "learning",
-        "type":  "论文阅读",
-        "date":  "2026-10-28",
-        "title":  "整理文献阅读方法",
-        "summary":  "记录自己从快速浏览到精读实验的文献阅读流程。",
-        "body":  "梳理了一套适合自己的文献阅读流程：先读摘要和结论，再看方法，最后精读实验部分。",
-        "tags":  [
-                     "方法论"
-                 ]
-    },
-    {
         "id":  "weekly-plan",
         "section":  "learning",
         "type":  "学习记录",
